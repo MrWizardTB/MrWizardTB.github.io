@@ -1,5 +1,5 @@
 // Daedalus site: edition list, per-OS download links and the scroll thread.
-const VERSION = "2.0.1";
+const VERSION = "2.4.0";
 const OWNER = "MrWizardTB";
 
 // repo, file slug, icon, name, accent (brand/make-brand.py), languages
