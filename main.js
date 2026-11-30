@@ -1,5 +1,5 @@
 // Daedalus site: edition gallery, per-OS download links, theme preview, docs list.
-const VERSION = "3.0.0";
+const VERSION = "3.0.1";
 const OWNER = "MrWizardTB";
 
 // repo, file slug, art/icon, name, accent (brand/make-brand.py), languages, image description
