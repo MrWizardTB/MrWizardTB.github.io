@@ -1,20 +1,20 @@
-// Daedalus site: edition list, per-OS download links and the scroll thread.
-const VERSION = "2.4.0";
+// Daedalus site: edition gallery, per-OS download links, theme preview, docs list.
+const VERSION = "3.0.0";
 const OWNER = "MrWizardTB";
 
-// repo, file slug, icon, name, accent (brand/make-brand.py), languages
+// repo, file slug, art/icon, name, accent (brand/make-brand.py), languages, image description
 const EDITIONS = [
-  ["DaedalusWeb", "web", "web", "Web", "#5B7BFF", "HTML, CSS, SCSS, Less, JavaScript, TypeScript, React, Vue, Svelte"],
-  ["DaedalusJava", "java", "java", "Java", "#E08A55", "Java, Kotlin, Groovy, Gradle, Maven"],
-  ["DaedalusCSharp", "cs", "csharp", "C#", "#A67BD8", "C#, F#, Razor, .NET"],
-  ["DaedalusCpp", "cpp", "cpp", "C/C++ & Assembly", "#9FB0C4", "C, C++20/23, CMake, Assembly"],
-  ["DaedalusRust", "rust", "rust", "Rust", "#D4B483", "Rust, Cargo"],
-  ["DaedalusPython", "python", "python", "Python", "#F5D76E", "Python, uv, pip"],
-  ["DaedalusScripting", "scripting", "scripting", "Scripting", "#E05A55", "Ruby, ERB, Lua, Luau, Fennel"],
-  ["DaedalusGo", "go", "go", "Go", "#6FB3A0", "Go, Go modules"],
-  ["DaedalusMobile", "mobile", "mobile", "Mobile & Apple", "#F6B999", "Swift, Dart, Flutter"],
-  ["DaedalusDevOps", "devops", "devops", "DevOps & Data", "#9B6BDB", "SQL, Shell, Dockerfile, YAML, Terraform"],
-  ["DaedalusPHP", "php", "php", "PHP", "#B994C8", "PHP 8, Laravel, Slim, Symfony, HTML, CSS, JS, MySQL"],
+  ["DaedalusWeb", "web", "web", "Web", "#5B7BFF", "HTML, CSS, SCSS, Less, JavaScript, TypeScript, React, Vue, Svelte", "A bust of Augustus in blue and gold"],
+  ["DaedalusJava", "java", "java", "Java", "#E08A55", "Java, Kotlin, Groovy, Gradle, Maven", "Fallen Ionic columns on a coast at dusk"],
+  ["DaedalusCSharp", "cs", "csharp", "C#", "#A67BD8", "C#, F#, Razor, .NET", "An Ionic column at night"],
+  ["DaedalusCpp", "cpp", "cpp", "C/C++ & Assembly", "#9FB0C4", "C, C++20/23, CMake, Assembly", "A triumphal arch in the mist"],
+  ["DaedalusRust", "rust", "rust", "Rust", "#D4B483", "Rust, Cargo", "Athena in profile"],
+  ["DaedalusPython", "python", "python", "Python", "#F5D76E", "Python, uv, pip", "The Parthenon"],
+  ["DaedalusScripting", "scripting", "scripting", "Scripting", "#E05A55", "Ruby, ERB, Lua, Luau, Fennel", "The Colosseum"],
+  ["DaedalusGo", "go", "go", "Go", "#6FB3A0", "Go, Go modules", "The Caryatids of the Erechtheion"],
+  ["DaedalusMobile", "mobile", "mobile", "Mobile & Apple", "#F6B999", "Swift, Dart, Flutter", "The temple at Sounion at sunset"],
+  ["DaedalusDevOps", "devops", "devops", "DevOps & Data", "#9B6BDB", "SQL, Shell, Dockerfile, YAML, Terraform", "A Roman aqueduct"],
+  ["DaedalusPHP", "php", "php", "PHP", "#B994C8", "PHP 8, Laravel, Slim, Symfony, HTML, CSS, JS, MySQL", "A temple above the coast"],
 ];
 
 const FILES = {
@@ -42,7 +42,7 @@ function renderEditions() {
   const order = os ? [os, ...Object.keys(FILES).filter((k) => k !== os)] : Object.keys(FILES);
 
   list.innerHTML = "";
-  for (const [repo, slug, icon, name, accent, langs] of EDITIONS) {
+  for (const [repo, slug, art, name, accent, langs, alt] of EDITIONS) {
     const li = document.createElement("li");
     li.className = "edition";
     li.style.setProperty("--accent", accent);
@@ -51,17 +51,22 @@ function renderEditions() {
     const primary = os ? FILES[os][0] : null;
     const others = order.flatMap((k) => FILES[k]).filter((f) => f !== primary);
     li.innerHTML = `
-      <div class="edition-top">
-        <img src="assets/editions/${icon}.png" width="44" height="44" alt="" loading="lazy">
-        <h3>${name}</h3>
+      <div class="edition-art">
+        <img src="assets/art/${art}.webp" width="720" height="405" alt="${alt}" loading="lazy">
       </div>
-      <p class="langs">${langs}</p>
-      ${primary
-        ? `<a class="dl" href="${asset(repo, primary[1](slug))}">Download <small>${primary[0]}</small></a>`
-        : `<a class="dl" href="https://github.com/${OWNER}/${repo}/releases/latest">Download <small>All systems</small></a>`}
-      <div class="more">
-        ${others.map(([label, f]) => `<a href="${asset(repo, f(slug))}">${label}</a>`).join("")}
-        <a href="https://github.com/${OWNER}/${repo}">Source</a>
+      <div class="edition-body">
+        <div class="edition-top">
+          <img src="assets/editions/${art}.png" width="36" height="36" alt="" loading="lazy">
+          <h3>${name.replace("#", '<span class="sharp">#</span>')}</h3>
+        </div>
+        <p class="langs">${langs}</p>
+        ${primary
+          ? `<a class="dl" href="${asset(repo, primary[1](slug))}">Download <small>${primary[0]}</small></a>`
+          : `<a class="dl" href="https://github.com/${OWNER}/${repo}/releases/latest">Download <small>All systems</small></a>`}
+        <div class="more">
+          ${others.map(([label, f]) => `<a href="${asset(repo, f(slug))}">${label}</a>`).join("")}
+          <a href="https://github.com/${OWNER}/${repo}">Source</a>
+        </div>
       </div>`;
     list.appendChild(li);
   }
@@ -79,91 +84,99 @@ function setupFinder() {
       shown += match;
     }
     empty.hidden = shown > 0;
-    queueThread();
   });
 }
 
-// The thread runs down the left margin, knots at each section, and ends at
-// the closing call to action: Ariadne's thread to the centre of the maze.
-const svg = document.querySelector(".thread");
-const path = document.getElementById("thread-path");
-let length = 0;
-let knots = [];
+// The five built-in themes, with the exact colours from
+// crates/daedalus-ui/src/theme.rs.
+const THEMES = [
+  ["Daedalus Dark", { bg: "#1E1F22", bar: "#2B2D30", border: "#1B1C1F", text: "#BCBEC4", dim: "#6F737A", gutter: "#4B4F57", line: "#26282E", sel: "#2E436E", kw: "#CF8E6D", str: "#6AAB73", com: "#7A7E85", fn: "#56A8F5", num: "#2AACB8", ty: "#C77DBB", ann: "#BBB529" }],
+  ["Daedalus Light", { bg: "#FFFFFF", bar: "#F7F8FA", border: "#DFE1E5", text: "#2B2F36", dim: "#818594", gutter: "#A0A4AE", line: "#F5F8FE", sel: "#D4E2FF", kw: "#0033B3", str: "#067D17", com: "#8C8C8C", fn: "#00627A", num: "#1750EB", ty: "#871094", ann: "#9E880D" }],
+  ["High Contrast", { bg: "#000000", bar: "#0A0A0A", border: "#6F6F6F", text: "#FFFFFF", dim: "#C8C8C8", gutter: "#9A9A9A", line: "#161616", sel: "#1F4FA8", kw: "#FFB86C", str: "#7CFC8A", com: "#BDBDBD", fn: "#6FC3FF", num: "#5FFFF0", ty: "#FF9CF0", ann: "#FFD75F" }],
+  ["Midnight", { bg: "#0F1424", bar: "#161C30", border: "#0A0E1A", text: "#C5CCE0", dim: "#66708F", gutter: "#444D6B", line: "#151B2E", sel: "#2A3F75", kw: "#BB9AF7", str: "#A9DC8C", com: "#5F6B8A", fn: "#7AB8FF", num: "#F29A72", ty: "#7FDBE6", ann: "#F2CC6C" }],
+  ["Parchment", { bg: "#FBF6EC", bar: "#F2EADB", border: "#DCCFB6", text: "#3B3226", dim: "#8E806B", gutter: "#B3A68C", line: "#F5EEDD", sel: "#E6D3A8", kw: "#9A4D12", str: "#4F7A28", com: "#9A8D78", fn: "#2E6A9E", num: "#8B3FA0", ty: "#7A4E9E", ann: "#8A6D00" }],
+];
 
-function layoutThread() {
-  const content = document.querySelector(".hero").getBoundingClientRect();
-  const x = content.left - 40;
-  if (x < 24 || matchMedia("(max-width: 860px)").matches) { svg.style.display = "none"; return; }
-  svg.style.display = "";
-  const doc = document.documentElement;
-  svg.style.height = "0px"; // measure the page without the old thread
-  svg.setAttribute("height", doc.scrollHeight);
-  svg.style.height = `${doc.scrollHeight}px`;
+// A small Rust file, pre-tokenised: [class, text] pairs per line.
+const CODE = [
+  [["com", "// Find the way out of the labyrinth."]],
+  [["ann", "#[derive(Debug)]"]],
+  [["kw", "struct "], ["ty", "Thread"], ["", " { len: "], ["ty", "usize"], ["", " }"]],
+  [],
+  [["kw", "fn "], ["fn", "unwind"], ["", "(rooms: &["], ["ty", "Room"], ["", "]) -> "], ["ty", "Thread"], ["", " {"]],
+  [["", "    "], ["kw", "let "], ["", "len = rooms.iter().filter(|r| r.open).count();"]],
+  [["", "    println!("], ["str", "\"{len} rooms to the centre\""], ["", ");"]],
+  [["", "    "], ["ty", "Thread"], ["", " { len: len + "], ["num", "1"], ["", " }"]],
+  [["", "}"]],
+];
+const CURRENT_LINE = 5;
 
-  const y = (el) => el.getBoundingClientRect().top + scrollY;
-  const sections = [...document.querySelectorAll("[data-knot]")];
-  const heads = sections.map((s) => y(s.querySelector("h1, h2")) + 22);
-  const cta = document.querySelector(".closing .btn").getBoundingClientRect();
-  const end = { x: cta.left + scrollX - 10, y: cta.top + scrollY + cta.height / 2 };
+function setupThemer() {
+  const picks = document.getElementById("theme-picks");
+  const win = document.getElementById("code-win");
+  const label = document.getElementById("code-theme");
+  const code = document.getElementById("code");
+  code.innerHTML = CODE.map((line, i) =>
+    `<span class="ln${i === CURRENT_LINE ? " cur" : ""}"><span class="gut">${i + 1}</span>${line.map(([c, t]) => `<span class="${c}">${t.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</span>`).join("")}</span>`
+  ).join("");
 
-  const pts = heads.slice(0, -1);
-  let d = `M${x} ${heads[0] - 60}`;
-  for (const h of pts) d += ` L${x} ${h}`;
-  d += ` L${x} ${end.y - 24} Q${x} ${end.y} ${x + 24} ${end.y} L${end.x} ${end.y}`;
-  path.setAttribute("d", d);
-
-  svg.querySelectorAll("circle").forEach((c) => c.remove());
-  knots = pts.map((h) => {
-    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-    c.setAttribute("cx", x); c.setAttribute("cy", h); c.setAttribute("r", 5);
-    c.setAttribute("fill", "var(--ink)"); c.setAttribute("stroke", "var(--gold)"); c.setAttribute("stroke-width", 2);
-    svg.appendChild(c);
-    return { c, y: h };
+  const buttons = THEMES.map(([name, p], i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "radio");
+    b.innerHTML = `<span class="sw" style="--a:${p.bg};--b:${p.kw};--c:${p.str};--d:${p.fn}"></span>${name}`;
+    b.addEventListener("click", () => select(i));
+    b.addEventListener("keydown", (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      const n = (i + d + THEMES.length) % THEMES.length;
+      select(n);
+      buttons[n].focus();
+    });
+    picks.appendChild(b);
+    return b;
   });
-  const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  dot.setAttribute("cx", end.x); dot.setAttribute("cy", end.y); dot.setAttribute("r", 6);
-  dot.setAttribute("fill", "var(--ink)"); dot.setAttribute("stroke", "var(--gold)"); dot.setAttribute("stroke-width", 2);
-  svg.appendChild(dot);
-  knots.push({ c: dot, y: end.y, last: true });
 
-  length = path.getTotalLength();
-  path.style.strokeDasharray = length;
-  drawThread();
-}
-
-function drawThread() {
-  if (!length) return;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const doc = document.documentElement;
-  const atBottom = scrollY + innerHeight >= doc.scrollHeight - 4;
-  const reach = reduce || atBottom ? Infinity : scrollY + innerHeight * 0.7;
-  // Draw the path up to the reading line; past the last knot draw it all.
-  let drawn = length;
-  if (reach !== Infinity) {
-    let lo = 0, hi = length;
-    // y never decreases along the path, so a binary search finds the cut.
-    for (let i = 0; i < 18; i++) {
-      const mid = (lo + hi) / 2;
-      if (path.getPointAtLength(mid).y < reach) lo = mid; else hi = mid;
-    }
-    drawn = lo;
+  function select(i) {
+    const [name, p] = THEMES[i];
+    for (const [k, v] of Object.entries(p)) win.style.setProperty(`--t-${k}`, v);
+    label.textContent = name;
+    buttons.forEach((b, j) => {
+      b.setAttribute("aria-checked", String(i === j));
+      b.tabIndex = i === j ? 0 : -1;
+    });
   }
-  path.style.strokeDashoffset = Math.max(0, length - drawn);
-  for (const k of knots) k.c.setAttribute("fill", (reach >= k.y && (!k.last || drawn >= length - 1)) ? "var(--gold)" : "var(--ink)");
+  select(0);
 }
 
-let pending = false;
-function queueThread() {
-  if (pending) return;
-  pending = true;
-  requestAnimationFrame(() => { pending = false; layoutThread(); });
+const DOCS = [
+  ["01. PRD.md", "Product requirements", "The vision, who it is for, and the goals of 3.0."],
+  ["02. DESIGN.md", "Design", "Colours, type, themes and the look of every window."],
+  ["03. ARCHITECTURE.md", "Architecture", "The five crates, the command bus and where work runs."],
+  ["04. DATABASE.md", "Data and storage", "Where settings, caches and theme files live, and the config schema."],
+  ["05. API.md", "Internal API", "Commands, setting ids, the theme file and keymap formats."],
+  ["06. AGENTS.md", "Working with agents", "Rules for AI helpers that change this code."],
+  ["07. Readme.md", "Readme", "The short tour: install, open, run."],
+  ["08. Project Implementation.md", "Implementation", "The phases, decisions and known limits of 3.0."],
+  ["09. Setup.md", "Setup", "Build one edition or all of them from source, then package."],
+  ["10. Feature Development.md", "Feature development", "Adding a command, a setting or a tool window."],
+  ["11. Authentication & Security.md", "Security", "What Daedalus will never run or download on its own."],
+  ["12. MCP Connection.md", "MCP connection", "How agents work today, and the planned MCP server and client."],
+  ["13. Integrations.md", "Integrations", "Which formatters, linters and test runners each edition shows."],
+  ["14. Testing & QA.md", "Testing", "The checks every change must pass."],
+  ["15. Debugging.md", "Debugging", "Debugging your program, debugging Daedalus, common problems."],
+];
+
+function renderDocs() {
+  const list = document.getElementById("doc-list");
+  list.innerHTML = DOCS.map(([file, title, desc]) =>
+    `<li><a href="https://github.com/${OWNER}/DaedalusRust/blob/v2/docs/v3/${encodeURIComponent(file)}"><span class="doc-title">${title}</span><span class="doc-desc">${desc}</span></a></li>`
+  ).join("");
 }
 
 renderEditions();
 setupFinder();
+setupThemer();
+renderDocs();
 document.querySelectorAll("[data-version]").forEach((el) => (el.textContent = VERSION));
-addEventListener("scroll", () => requestAnimationFrame(drawThread), { passive: true });
-addEventListener("resize", queueThread);
-addEventListener("load", queueThread);
-document.fonts?.ready.then(queueThread);
-document.querySelectorAll(".faq details").forEach((d) => d.addEventListener("toggle", queueThread));
