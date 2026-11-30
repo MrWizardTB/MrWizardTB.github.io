@@ -37,6 +37,7 @@
   </a>
   <nav aria-label="Main">
     <a href="#editions">Editions</a>
+    <a href="hub/">HUB</a>
     <a href="#new">What's new</a>
     <a href="#features">Features</a>
     <a href="#docs">Docs</a>
@@ -51,7 +52,7 @@
       <img class="maze-fallback" src="assets/art/athena.webp" width="1280" height="720" alt="">
     </div>
     <div class="hero-copy">
-      <a class="release" href="#new"><span class="release-tag">3.0</span> Themes, fonts, your own keymap, and formatters for every language</a>
+      <a class="release" href="hub/"><span class="release-tag">New</span> Daedalus HUB: install, update and launch every edition from one app</a>
       <h1>A native IDE for every language you write.</h1>
       <p class="lede">Eleven editions, one per language world. Each is written in Rust, opens in a moment and ships its own language server, so completion and navigation work offline from the first launch.</p>
       <div class="actions">
@@ -75,6 +76,21 @@
     </div>
     <ul class="editions" id="edition-list"></ul>
     <p class="empty" id="empty" hidden>No edition lists that language yet. Ask for it in <a href="https://discord.gg/rPkZaF9rjg">#feature-requests</a>.</p>
+  </section>
+
+  <section id="hub" class="section hub-teaser">
+    <div>
+      <h2>Daedalus HUB <span class="soon">Preview</span></h2>
+      <p>One app to look after all your Daedalus IDEs, in the spirit of JetBrains Toolbox, offline and without AI.</p>
+      <ul>
+        <li>Install, update and launch every edition</li>
+        <li>Open each project in the IDE that fits it</li>
+        <li>Doctor: which compilers your computer has</li>
+        <li>Architecture maps and project stats</li>
+      </ul>
+      <div class="actions"><a class="btn btn-gold" href="hub/">Meet Daedalus HUB</a></div>
+    </div>
+    <a href="hub/"><img src="assets/hub/tools.webp" width="1920" height="1052" alt="Daedalus HUB listing the Daedalus editions with Build and install buttons and a live build log." loading="lazy"></a>
   </section>
 
   <section id="new" class="section">
@@ -109,6 +125,14 @@
       <div>
         <dt>A clearer New Project</dt>
         <dd>New in 3.0.1: every template is a card you can search or filter by language, with Empty Project at the end. The light theme now keeps each edition's colour readable.</dd>
+      </div>
+      <div>
+        <dt>Scratch files <span class="soon">In development</span></dt>
+        <dd>Coming next: <em>File › New › Scratch File</em> (<kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd>) opens a ready-to-run file in Rust, C++, Assembly, Python, JavaScript, Go or SQL, no project needed. <kbd>F5</kbd> runs it.</dd>
+      </div>
+      <div>
+        <dt>Steadier runs <span class="soon">In development</span></dt>
+        <dd>Coming next: Stop ends everything your program started on macOS and Windows too, closing the window ends running programs, and large files open without freezing the editor.</dd>
       </div>
       <div>
         <dt>Calmer editing</dt>
@@ -220,6 +244,7 @@
 <footer class="foot">
   <p>Daedalus <span data-version>3.1.0</span>. MIT / Apache-2.0.</p>
   <nav aria-label="Footer">
+    <a href="hub/">Daedalus HUB</a>
     <a href="https://github.com/MrWizardTB">GitHub</a>
     <a href="https://discord.gg/rPkZaF9rjg">Discord</a>
   </nav>

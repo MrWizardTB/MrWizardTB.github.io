@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daedalus HUB: install, update and launch every Daedalus IDE</title>
+<meta name="description" content="Daedalus HUB is the launcher for the Daedalus IDEs, like JetBrains Toolbox: install and update editions, open each project in the right one, check your toolchains and map a project&#x27;s architecture. Offline, no AI.">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="canonical" href="https://mrwizardtb.github.io/hub/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daedalus HUB: install, update and launch every Daedalus IDE">
+<meta property="og:description" content="Daedalus HUB is the launcher for the Daedalus IDEs, like JetBrains Toolbox: install and update editions, open each project in the right one, check your toolchains and map a project&#x27;s architecture. Offline, no AI.">
+<meta property="og:url" content="https://mrwizardtb.github.io/hub/">
+<meta property="og:image" content="https://mrwizardtb.github.io/assets/hub/tools.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="../" aria-label="Daedalus home">
+    <svg viewBox="0 0 1024 1024" class="brand-mark" aria-hidden="true">
+      <path d="M320 836 L320 320 L512 320 A192 192 0 0 1 512 704 L424 704 L424 512 L512 512" fill="none" stroke="var(--gold)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M258.5 765.5 L258.5 258.5 L512 258.5 A253.5 253.5 0 0 1 512 765.5 L381.6 765.5 L381.6 381.6 L512 381.6 A130.4 130.4 0 0 1 512 642.4 L466.7 642.4" fill="none" stroke="var(--cream)" stroke-width="70"/>
+      <circle cx="512" cy="512" r="44" fill="var(--gold)"/>
+    </svg>
+    <span>Daedalus</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="../#editions">Editions</a>
+    <a href="../hub/">HUB</a>
+    <a href="../#new">What's new</a>
+    <a href="../#docs">Docs</a>
+    <a class="nav-out" href="https://discord.gg/rPkZaF9rjg">Discord</a>
+  </nav>
+</header>
+<main id="main" class="hub-page">
+  <section class="hub-hero">
+    <p class="crumbs"><a href="../">Daedalus</a> <span aria-hidden="true">/</span> HUB</p>
+    <span class="tag">Preview</span>
+    <h1>Daedalus HUB</h1>
+    <p class="lede">One small app to install, update and launch every Daedalus IDE, open each project in the one that fits, and see how a project is built. Offline, with no AI.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#build">Build it from source</a>
+      <a class="btn btn-line" href="#features">See what it does</a>
+    </div>
+  </section>
+
+  <figure class="shot hub-shot">
+    <img src="../assets/hub/tools.webp" width="1920" height="1052" alt="Daedalus HUB, Tools tab: every edition with a Build and install button, and the live build log of Daedalus Web below.">
+  </figure>
+
+  <section id="features" class="section">
+    <div class="section-head">
+      <h2>Like a toolbox, for the labyrinth</h2>
+      <p>If you have used JetBrains Toolbox, you know the idea. HUB does it without an account, a download server or a background service.</p>
+    </div>
+    <dl class="features"><div><dt>Every IDE in one place</dt><dd>Daedalus IDEA and all eleven editions, with Launch, Update and Uninstall. HUB builds them from source with your own Rust toolchain and shows the build log as it runs.</dd></div><div><dt>Projects from every IDE</dt><dd>The recent projects of all your Daedalus IDEs in one list. HUB recognises the project type (Cargo.toml, package.json, go.mod, .asm, …) and opens it in the IDE that fits.</dd></div><div><dt>Doctor</dt><dd>Which compilers and tools your computer has, their versions, and how ready each IDE is to run code. Nothing is downloaded.</dd></div><div><dt>Architecture maps</dt><dd>Map any project with graphify, code only. The most connected files, the god nodes, are ringed: click one to see what calls it and what it uses, double-click to open it.</dd></div><div><dt>Project stats</dt><dd>Files and lines per language, with build output and dependencies skipped, so you can see what a project is made of.</dd></div><div><dt>Pins, Open with and the app menu</dt><dd>Pin favourite projects, open one in any installed IDE, show it in the file manager, and add IDEs to your desktop&#x27;s app menu.</dd></div></dl>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Is your computer ready?</h2>
+      <p>The Doctor tab checks about twenty compilers and tools and shows, for every edition, how many of the tools it uses you already have.</p>
+    </div>
+    <figure class="shot">
+      <img src="../assets/hub/doctor.webp" width="1920" height="1052" alt="Daedalus HUB, Doctor tab: readiness per edition and a list of toolchains with their versions." loading="lazy">
+    </figure>
+  </section>
+
+  <section id="build" class="section">
+    <div class="section-head">
+      <h2>Build it from source</h2>
+      <p>HUB is in preview and has no installer yet. It needs Rust and the DaedalusRust source next to it.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Get the sources</h3><p>Put <code>DaedalusRust</code> and <code>DaedalusHUB</code> in the same folder.</p></li>
+      <li><h3>Build</h3><pre><code>cd DaedalusHUB
+cargo build --release</code></pre></li>
+      <li><h3>Start it</h3><pre><code>./target/release/daedalus-hub</code></pre><p>Then press <em>Build &amp; install</em> on the IDEs you want.</p></li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>Keys</h2></div>
+    <dl class="features">
+      <div><dt><kbd>Ctrl</kbd><kbd>1</kbd> … <kbd>Ctrl</kbd><kbd>4</kbd></dt><dd>Tools, Projects, Architecture, Doctor.</dd></div>
+      <div><dt><kbd>Ctrl</kbd><kbd>F</kbd></dt><dd>Search your projects.</dd></div>
+      <div><dt><kbd>F5</kbd></dt><dd>Refresh, or check the toolchains again on the Doctor tab.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="foot">
+  <p>Daedalus <span data-version>3.1.0</span>. MIT / Apache-2.0.</p>
+  <nav aria-label="Footer">
+    <a href="../">Home</a>
+    <a href="../hub/">Daedalus HUB</a>
+    <a href="https://github.com/MrWizardTB">GitHub</a>
+    <a href="https://discord.gg/rPkZaF9rjg">Discord</a>
+  </nav>
+</footer>
+</body>
+</html>

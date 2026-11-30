@@ -2,19 +2,20 @@
 const VERSION = "3.1.0";
 const OWNER = "MrWizardTB";
 
-// repo, file slug, art/icon, name, accent (brand/make-brand.py), languages, image description
+// repo, file slug, art/icon, name, accent (brand/make-brand.py), languages, image description,
+// deep and light tones of the artwork (also in scripts/make-pages.py)
 const EDITIONS = [
-  ["DaedalusWeb", "web", "web", "Web", "#5B7BFF", "HTML, CSS, SCSS, Less, JavaScript, TypeScript, React, Vue, Svelte", "A bust of Augustus in blue and gold"],
-  ["DaedalusJava", "java", "java", "Java", "#E08A55", "Java, Kotlin, Groovy, Gradle, Maven", "Fallen Ionic columns on a coast at dusk"],
-  ["DaedalusCSharp", "cs", "csharp", "C#", "#A67BD8", "C#, F#, Razor, .NET", "An Ionic column at night"],
-  ["DaedalusCpp", "cpp", "cpp", "C/C++ & Assembly", "#9FB0C4", "C, C++20/23, CMake, Assembly", "A triumphal arch in the mist"],
-  ["DaedalusRust", "rust", "rust", "Rust", "#D4B483", "Rust, Cargo", "Athena in profile"],
-  ["DaedalusPython", "python", "python", "Python", "#F5D76E", "Python, uv, pip", "The Parthenon"],
-  ["DaedalusScripting", "scripting", "scripting", "Scripting", "#E05A55", "Ruby, ERB, Lua, Luau, Fennel", "The Colosseum"],
-  ["DaedalusGo", "go", "go", "Go", "#6FB3A0", "Go, Go modules", "The Caryatids of the Erechtheion"],
-  ["DaedalusMobile", "mobile", "mobile", "Mobile & Apple", "#F6B999", "Swift, Dart, Flutter", "The temple at Sounion at sunset"],
-  ["DaedalusDevOps", "devops", "devops", "DevOps & Data", "#9B6BDB", "SQL, Shell, Dockerfile, YAML, Terraform", "A Roman aqueduct"],
-  ["DaedalusPHP", "php", "php", "PHP", "#B994C8", "PHP 8, Laravel, Slim, Symfony, HTML, CSS, JS, MySQL", "A temple above the coast"],
+  ["DaedalusWeb", "web", "web", "Web", "#5B7BFF", "HTML, CSS, SCSS, Less, JavaScript, TypeScript, React, Vue, Svelte", "A bust of Augustus in blue and gold", "#0C1A91", "#E8DDBF"],
+  ["DaedalusJava", "java", "java", "Java", "#E08A55", "Java, Kotlin, Groovy, Gradle, Maven", "Fallen Ionic columns on a coast at dusk", "#81371C", "#F7E5CD"],
+  ["DaedalusCSharp", "cs", "csharp", "C#", "#A67BD8", "C#, F#, Razor, .NET", "An Ionic column at night", "#280C50", "#D9C6F0"],
+  ["DaedalusCpp", "cpp", "cpp", "C/C++ & Assembly", "#9FB0C4", "C, C++20/23, CMake, Assembly", "A triumphal arch in the mist", "#3F4655", "#E4E7EC"],
+  ["DaedalusRust", "rust", "rust", "Rust", "#D4B483", "Rust, Cargo", "Athena in profile", "#0B080D", "#E8DCCB"],
+  ["DaedalusPython", "python", "python", "Python", "#F5D76E", "Python, uv, pip", "The Parthenon", "#253AB6", "#F9DF8F"],
+  ["DaedalusScripting", "scripting", "scripting", "Scripting", "#E05A55", "Ruby, ERB, Lua, Luau, Fennel", "The Colosseum", "#490C11", "#F1DFCE"],
+  ["DaedalusGo", "go", "go", "Go", "#6FB3A0", "Go, Go modules", "The Caryatids of the Erechtheion", "#183D46", "#E1D6A4"],
+  ["DaedalusMobile", "mobile", "mobile", "Mobile & Apple", "#F6B999", "Swift, Dart, Flutter", "The temple at Sounion at sunset", "#0E173C", "#FAD5C2"],
+  ["DaedalusDevOps", "devops", "devops", "DevOps & Data", "#9B6BDB", "SQL, Shell, Dockerfile, YAML, Terraform", "A Roman aqueduct", "#2E0F5B", "#F8E1DF"],
+  ["DaedalusPHP", "php", "php", "PHP", "#B994C8", "PHP 8, Laravel, Slim, Symfony, HTML, CSS, JS, MySQL", "A temple above the coast", "#212952", "#FAD6C3"],
 ];
 
 const FILES = {
@@ -42,24 +43,27 @@ function renderEditions() {
   const order = os ? [os, ...Object.keys(FILES).filter((k) => k !== os)] : Object.keys(FILES);
 
   list.innerHTML = "";
-  for (const [repo, slug, art, name, accent, langs, alt] of EDITIONS) {
+  for (const [repo, slug, art, name, accent, langs, alt, deep, light] of EDITIONS) {
     const li = document.createElement("li");
     li.className = "edition";
     li.style.setProperty("--accent", accent);
+    li.style.setProperty("--deep", deep);
+    li.style.setProperty("--light", light);
     li.dataset.search = `${name} ${langs}`.toLowerCase();
 
     const primary = os ? FILES[os][0] : null;
     const others = order.flatMap((k) => FILES[k]).filter((f) => f !== primary);
     li.innerHTML = `
       <div class="edition-art">
-        <img src="assets/art/${art}.webp" width="720" height="405" alt="${alt}" loading="lazy">
+        <a href="editions/${slug}/" tabindex="-1"><img src="assets/art/${art}.webp" width="720" height="405" alt="${alt}" loading="lazy"></a>
       </div>
       <div class="edition-body">
         <div class="edition-top">
           <img src="assets/editions/${art}.png" width="36" height="36" alt="" loading="lazy">
-          <h3>${name.replace("#", '<span class="sharp">#</span>')}</h3>
+          <h3><a href="editions/${slug}/">${name.replace("#", '<span class="sharp">#</span>')}</a></h3>
         </div>
         <p class="langs">${langs}</p>
+        <a class="details" href="editions/${slug}/">Languages, tools and first program →</a>
         ${primary
           ? `<a class="dl" href="${asset(repo, primary[1](slug))}">Download <small>${primary[0]}</small></a>`
           : `<a class="dl" href="https://github.com/${OWNER}/${repo}/releases/latest">Download <small>All systems</small></a>`}

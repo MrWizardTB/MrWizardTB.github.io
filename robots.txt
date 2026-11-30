@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mrwizardtb.github.io/sitemap.xml
