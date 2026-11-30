@@ -1,9 +1,11 @@
 # Daedalus website
 
-The official site for Daedalus, served by GitHub Pages at https://mrwizardtb.github.io.
+The site at https://mrwizardtb.github.io, served by GitHub Pages. Plain HTML, CSS and JavaScript, no build step.
 
-Plain HTML, CSS and JavaScript with no build step. To bump the version for a new release, change `VERSION` in `main.js`.
+It is a template: everything is drawn from `data.js`. Add a role, an IDE or an icon there and the labyrinth, the role results, the IDE list and the icon grid follow.
 
-Edition pages (`editions/<slug>/`), the HUB page (`hub/`), `sitemap.xml` and `robots.txt` are written by `python3 scripts/make-pages.py`; edit its data and run it again. Each edition page takes its colours from its artwork.
+- `index.html`, `site.css`, `site.js`: the page. Picking a role draws Ariadne's thread through the labyrinth to its IDEs.
+- `tools/make-assets.py`: writes the brand kit (`assets/brand/`) and the language icon pack (`assets/icons/`, with a zip). Run it after changing either.
+- `assets/art/`: the edition artwork; each IDE row takes its colours from it.
 
-`labyrinth.js` draws the hero: the Daedalus mark as a 3D stone labyrinth (three.js 0.160 from jsDelivr), with `assets/art/athena.webp` as the fallback when WebGL is missing. `assets/art/<edition>.webp` are the edition images from each repo's `brand/source.jpg` (720 px wide).
+Brand: blueprint `#1D4E89`, deep `#0F2A4D`, chalk `#EAF0F7`, thread `#E8A33D`. Type: Schibsted Grotesk, with IBM Plex Mono for code.

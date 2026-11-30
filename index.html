@@ -3,254 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daedalus: a native IDE for every language</title>
-<meta name="description" content="Daedalus is a family of eleven free, native IDEs written in Rust: Web, Java, C#, C/C++, Rust, Python, Scripting, Go, Mobile, DevOps and PHP. Themes, fonts, keymaps, formatters and a language server built in.">
-<meta name="theme-color" content="#0B0F1A">
+<title>Daedalus: the right IDE for what you build</title>
+<meta name="description" content="Daedalus is a family of free, native IDEs written in Rust, one for each kind of developer: web, games, mobile, systems, data and AI, backend. Offline, no AI inside.">
+<meta name="theme-color" content="#1D4E89">
 <link rel="canonical" href="https://mrwizardtb.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Daedalus: a native IDE for every language">
-<meta property="og:description" content="Eleven free, native IDEs written in Rust. Language server built in. Windows, macOS and Linux.">
+<meta property="og:title" content="Daedalus: the right IDE for what you build">
+<meta property="og:description" content="Free, native IDEs written in Rust, one for each kind of developer. Offline, no AI inside.">
 <meta property="og:url" content="https://mrwizardtb.github.io/">
 <meta property="og:image" content="https://mrwizardtb.github.io/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Daedalus","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux","softwareVersion":"3.1.0","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://mrwizardtb.github.io/"}
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <a class="brand" href="#" aria-label="Daedalus home">
-    <svg viewBox="0 0 1024 1024" class="brand-mark" aria-hidden="true">
-      <path d="M320 836 L320 320 L512 320 A192 192 0 0 1 512 704 L424 704 L424 512 L512 512" fill="none" stroke="var(--gold)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M258.5 765.5 L258.5 258.5 L512 258.5 A253.5 253.5 0 0 1 512 765.5 L381.6 765.5 L381.6 381.6 L512 381.6 A130.4 130.4 0 0 1 512 642.4 L466.7 642.4" fill="none" stroke="var(--cream)" stroke-width="70"/>
-      <circle cx="512" cy="512" r="44" fill="var(--gold)"/>
-    </svg>
-    <span>Daedalus</span>
-  </a>
+<header class="bar">
+  <a class="logo" href="#top" aria-label="Daedalus home"><img src="assets/brand/wordmark-light.svg" width="150" height="32" alt="Daedalus"></a>
   <nav aria-label="Main">
-    <a href="#editions">Editions</a>
-    <a href="hub/">HUB</a>
-    <a href="#new">What's new</a>
-    <a href="#features">Features</a>
-    <a href="#docs">Docs</a>
-    <a href="#faq">FAQ</a>
-    <a class="nav-out" href="https://discord.gg/rPkZaF9rjg">Discord</a>
+    <a href="#ides">IDEs</a>
+    <a href="#hub">HUB</a>
+    <a href="#icons">Icons</a>
+    <a href="#brand">Brand</a>
+    <a class="bar-cta" href="#find">Find my IDE</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="maze" id="maze" aria-hidden="true">
-      <img class="maze-fallback" src="assets/art/athena.webp" width="1280" height="720" alt="">
-    </div>
+  <section class="hero" id="top">
     <div class="hero-copy">
-      <a class="release" href="hub/"><span class="release-tag">New</span> Daedalus HUB: install, update and launch every edition from one app</a>
-      <h1>A native IDE for every language you write.</h1>
-      <p class="lede">Eleven editions, one per language world. Each is written in Rust, opens in a moment and ships its own language server, so completion and navigation work offline from the first launch.</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="#editions">Choose your edition</a>
-        <a class="btn btn-line" href="https://github.com/MrWizardTB">Source on GitHub</a>
-      </div>
-      <p class="facts">Free and open source. Windows, macOS and Linux. Version <span data-version>3.1.0</span>.</p>
+      <h1>The right IDE for what you build.</h1>
+      <p class="lede">Daedalus is eleven free, native IDEs written in Rust. Each one knows a single world of code, opens in a moment and works offline. No AI inside, so you learn the craft yourself.</p>
+      <p class="hint" id="find">Pick what you build, and the thread finds your way in.</p>
     </div>
-    <p class="maze-hint" aria-hidden="true">Move the pointer to turn the labyrinth</p>
+    <div class="maze-wrap">
+      <svg class="maze" id="maze" viewBox="-560 -380 1120 760" role="img" aria-labelledby="maze-title">
+        <title id="maze-title">A drafted labyrinth. Choosing a role draws a thread to its IDEs.</title>
+        <g class="grid" id="grid"></g>
+        <g class="walls" id="walls"></g>
+        <path class="thread" id="thread" d=""/>
+        <circle class="core" r="18"/>
+      </svg>
+      <div class="roles" id="roles" role="radiogroup" aria-label="What you build"></div>
+    </div>
   </section>
 
-  <section id="editions" class="section">
-    <div class="section-head">
-      <h2>Eleven wings of one labyrinth</h2>
-      <p>Each edition compiles in only its own languages, so the download stays small and the menus stay relevant. Install several side by side if you work across stacks.</p>
+  <section class="result" id="result" aria-live="polite"></section>
+
+  <section class="band" id="ides">
+    <div class="band-head">
+      <h2>Eleven IDEs, one labyrinth</h2>
+      <p>Install only the ones you need, side by side. Each compiles in its own languages, so menus stay short and downloads stay small.</p>
     </div>
-    <div class="finder">
-      <label for="find">Find your language</label>
-      <input id="find" type="search" placeholder="Kotlin, Lua, Terraform…" autocomplete="off" spellcheck="false">
-      <p class="os-note" id="os-note" aria-live="polite"></p>
-    </div>
-    <ul class="editions" id="edition-list"></ul>
-    <p class="empty" id="empty" hidden>No edition lists that language yet. Ask for it in <a href="https://discord.gg/rPkZaF9rjg">#feature-requests</a>.</p>
+    <ol class="ide-list" id="ide-list"></ol>
   </section>
 
-  <section id="hub" class="section hub-teaser">
-    <div>
-      <h2>Daedalus HUB <span class="soon">Preview</span></h2>
-      <p>One app to look after all your Daedalus IDEs, in the spirit of JetBrains Toolbox, offline and without AI.</p>
-      <ul>
-        <li>Install, update and launch every edition</li>
-        <li>Open each project in the IDE that fits it</li>
-        <li>Doctor: which compilers your computer has</li>
-        <li>Architecture maps and project stats</li>
-      </ul>
-      <div class="actions"><a class="btn btn-gold" href="hub/">Meet Daedalus HUB</a></div>
+  <section class="band hub" id="hub">
+    <div class="hub-copy">
+      <h2>Daedalus HUB</h2>
+      <p>One small app that looks after all your Daedalus IDEs: install, update and launch them, open each project in the one that fits, check which compilers your computer has, and map how a project is built.</p>
+      <p class="note">In preview. It runs offline, with no account.</p>
     </div>
-    <a href="hub/"><img src="assets/hub/tools.webp" width="1920" height="1052" alt="Daedalus HUB listing the Daedalus editions with Build and install buttons and a live build log." loading="lazy"></a>
-  </section>
-
-  <section id="new" class="section">
-    <div class="section-head">
-      <h2>Make it yours in 3.0</h2>
-      <p>Pick one of five built-in themes below to see it on real code. Every colour also lives in a small theme file you can edit and share.</p>
-    </div>
-    <div class="themer">
-      <div class="theme-picks" role="radiogroup" aria-label="Theme" id="theme-picks"></div>
-      <figure class="code-win" id="code-win">
-        <div class="code-bar"><span class="code-file">main.rs</span><span class="code-theme" id="code-theme"></span></div>
-        <pre class="code" id="code"></pre>
-      </figure>
-    </div>
-    <dl class="news">
-      <div>
-        <dt>A smarter language server</dt>
-        <dd>New in 3.1.0: rename a local variable and only its own function changes, never strings or comments. Find Usages lists every use, completion knows your project's functions, and hover shows their doc comments. Servers you installed that only read your files are used without any setup.</dd>
-      </div>
-      <div>
-        <dt>Your fonts</dt>
-        <dd>Choose any <code>.ttf</code> or <code>.otf</code> for the interface and the editor, then set the line spacing. The bundled fonts stay behind yours for any character yours lacks.</dd>
-      </div>
-      <div>
-        <dt>Your keymap</dt>
-        <dd>In <em>Settings › Keymap</em>, click <em>Change</em> and press the new keys. Daedalus warns you when two actions share a shortcut, and <em>Reset</em> brings back the default.</dd>
-      </div>
-      <div>
-        <dt>Formatters, linters and tests</dt>
-        <dd>Plugins now lists about forty tools, from rustfmt and Black to ESLint and pytest. <kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>L</kbd> reformats the file, and one <kbd>Ctrl</kbd><kbd>Z</kbd> undoes it.</dd>
-      </div>
-      <div>
-        <dt>A clearer New Project</dt>
-        <dd>New in 3.0.1: every template is a card you can search or filter by language, with Empty Project at the end. The light theme now keeps each edition's colour readable.</dd>
-      </div>
-      <div>
-        <dt>Scratch files <span class="soon">In development</span></dt>
-        <dd>Coming next: <em>File › New › Scratch File</em> (<kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd>) opens a ready-to-run file in Rust, C++, Assembly, Python, JavaScript, Go or SQL, no project needed. <kbd>F5</kbd> runs it.</dd>
-      </div>
-      <div>
-        <dt>Steadier runs <span class="soon">In development</span></dt>
-        <dd>Coming next: Stop ends everything your program started on macOS and Windows too, closing the window ends running programs, and large files open without freezing the editor.</dd>
-      </div>
-      <div>
-        <dt>Calmer editing</dt>
-        <dd>Show spaces and tabs as faint dots and arrows. Autosave a second after you stop typing, or when you switch to another window.</dd>
-      </div>
-    </dl>
-  </section>
-
-  <section id="features" class="section">
-    <div class="section-head">
-      <h2>Built like an IDE, not a browser tab</h2>
-      <p>The layout and shortcuts will feel familiar if you have used IntelliJ. What's underneath is different.</p>
-    </div>
-    <figure class="shot">
-      <img src="assets/screenshot.webp" srcset="assets/screenshot-960.webp 960w, assets/screenshot.webp 1920w" sizes="(max-width: 1100px) 100vw, 1100px" width="1920" height="1052" alt="The Daedalus window: project tree on the left, a Rust file with syntax highlighting in the editor, and the Run panel below." loading="lazy">
+    <figure class="hub-shot">
+      <img src="assets/hub/doctor.webp" width="1920" height="1052" alt="Daedalus HUB, Doctor tab: how ready each IDE is to run code, and the compilers found with their versions." loading="lazy">
     </figure>
-    <dl class="features">
-      <div>
-        <dt>Language server included</dt>
-        <dd><code>daedalus-ls</code> ships next to the IDE: outline, folding, completion, go to definition, hover, find references, rename and diagnostics. Prefer your own server? Pick it in <em>Settings › Language Servers</em>.</dd>
-      </div>
-      <div>
-        <dt>No JVM, no Electron</dt>
-        <dd>Daedalus is a Rust program with a GPU-drawn interface. It starts fast and stays light, even on a laptop running on battery.</dd>
-      </div>
-      <div>
-        <dt>Run anything with <kbd>Shift</kbd><kbd>F10</kbd></dt>
-        <dd>Run configurations come from your build files (Cargo, Gradle, Maven, npm, Go, uv and more) and are saved in <code>.daedalus/run.toml</code>.</dd>
-      </div>
-      <div>
-        <dt>Toolchains in one click</dt>
-        <dd>Missing Rust, Go, Node.js, Python or a JDK? <em>Settings › Build › Toolchains</em> installs the official one, checked against its SHA-256, into the edition's own folder. Only when you click.</dd>
-      </div>
-      <div>
-        <dt>Git built in</dt>
-        <dd>Changes, Log, Stash and Remotes in one tool window, using your own <code>git</code> and credentials. <kbd>Ctrl</kbd><kbd>D</kbd> compares a file with HEAD.</dd>
-      </div>
-      <div>
-        <dt>Keyboard first</dt>
-        <dd>Press <kbd>Shift</kbd> twice to search everywhere, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd> to find any action, <kbd>Ctrl</kbd><kbd>B</kbd> to jump to a declaration.</dd>
-      </div>
-    </dl>
   </section>
 
-  <section id="start" class="section">
-    <div class="section-head">
-      <h2>Up and running in three steps</h2>
+  <section class="band" id="icons">
+    <div class="band-head">
+      <h2>Language icon pack</h2>
+      <p>Thirty icons drawn in the Daedalus style, free to use in your own projects. They are original drawings, not the languages' official logos.</p>
+      <a class="btn" href="assets/icons/daedalus-language-icons.zip" download>Download the icons (SVG)</a>
     </div>
-    <ol class="steps">
-      <li>
-        <h3>Download your edition</h3>
-        <p>Windows gets an installer or a portable zip, macOS a universal <code>.dmg</code> for Intel and Apple silicon, Linux a <code>.deb</code> or a <code>.tar.gz</code>.</p>
-      </li>
-      <li>
-        <h3>Install it</h3>
-        <p>Builds are not code-signed yet. On Windows choose <em>More info › Run anyway</em>. On macOS right-click the app and choose <em>Open</em> the first time. Every release lists SHA-256 checksums.</p>
-        <pre><code>sudo apt install ./daedalus-*_amd64.deb</code></pre>
-      </li>
-      <li>
-        <h3>Open a folder</h3>
-        <p>Daedalus indexes it, finds its run configuration and starts the language server. Press <kbd>Shift</kbd><kbd>F10</kbd> to run.</p>
-      </li>
-    </ol>
+    <ul class="icon-grid" id="icon-grid"></ul>
   </section>
 
-  <section id="docs" class="section">
-    <div class="section-head">
-      <h2>Read how it is built</h2>
-      <p>Fifteen short guides, from the product plan to debugging, ship in every repository under <code>docs/v3</code>. They describe the real code, and anything not built yet is marked as planned.</p>
+  <section class="band brand" id="brand">
+    <div class="band-head">
+      <h2>Brand</h2>
+      <p>The mark is a square labyrinth folded into a D. The ochre line is Ariadne's thread: the way in, and the way out.</p>
+      <a class="btn" href="assets/brand/daedalus-brand-kit.zip" download>Download the brand kit</a>
     </div>
-    <ol class="docs" id="doc-list"></ol>
-  </section>
-
-  <section id="community" class="section community">
-    <img class="community-art" src="assets/art/athena.webp" width="1280" height="720" alt="Athena in profile, printed in halftone on black: the image of the Rust edition." loading="lazy">
-    <div class="community-copy">
-      <h2>Talk to the people building it</h2>
-      <p>Ask for help, report bugs, share theme files and see every release first. Each edition has its own channel.</p>
-      <div class="actions">
-        <a class="btn btn-gold" href="https://discord.gg/rPkZaF9rjg">Join the Discord</a>
-        <a class="btn btn-line" href="https://github.com/MrWizardTB">Source on GitHub</a>
-      </div>
+    <div class="brand-grid">
+      <figure class="tile tile-blue"><img src="assets/brand/wordmark-light.svg" width="300" height="64" alt="Daedalus wordmark on blueprint blue"></figure>
+      <figure class="tile tile-chalk"><img src="assets/brand/wordmark-dark.svg" width="300" height="64" alt="Daedalus wordmark on chalk"></figure>
+      <figure class="tile tile-mark"><img src="assets/brand/mark.svg" width="96" height="96" alt="Daedalus mark"></figure>
+      <ul class="swatches">
+        <li style="--c:#1D4E89"><b>Blueprint</b><span>#1D4E89</span></li>
+        <li style="--c:#0F2A4D"><b>Deep drafting</b><span>#0F2A4D</span></li>
+        <li style="--c:#EAF0F7"><b>Chalk</b><span>#EAF0F7</span></li>
+        <li style="--c:#E8A33D"><b>Thread</b><span>#E8A33D</span></li>
+      </ul>
+      <p class="type-sample">Schibsted Grotesk for every word. IBM Plex Mono only for code.</p>
     </div>
-  </section>
-
-  <section id="faq" class="section">
-    <div class="section-head"><h2>Questions</h2></div>
-    <div class="faq">
-      <details><summary>Is Daedalus free?</summary><p>Yes. Every edition is free to download and use, and the source is dual-licensed under MIT and Apache-2.0.</p></details>
-      <details><summary>Why are there eleven separate IDEs instead of one?</summary><p>Each edition compiles in only its own languages, grammars and tools. That keeps the download small, the menus focused, and lets each edition ship a language server tuned for its stack.</p></details>
-      <details><summary>Which systems are supported?</summary><p>Windows 10 and 11 (x64), macOS on Intel and Apple silicon, and 64-bit Linux, with a <code>.deb</code> for Debian and Ubuntu and a <code>.tar.gz</code> for other distributions.</p></details>
-      <details><summary>Windows or macOS warns me the app is unrecognised. Is it safe?</summary><p>The builds are not code-signed yet, so the system can't vouch for the publisher. Each release has a <code>SHA256SUMS.txt</code> you can check the download against, and every build is made by GitHub Actions from the public source.</p></details>
-      <details><summary>Do I need to install compilers or runtimes?</summary><p>To edit and navigate code, no. To run code, Daedalus uses the toolchains on your machine. On Linux and macOS, <em>Settings › Build › Toolchains</em> can install the official one for your edition when you click <em>Install</em>; it never downloads anything on its own.</p></details>
-      <details><summary>How do I make my own theme?</summary><p>Open <em>Settings › Appearance</em>, choose the theme closest to what you want and click <em>Save current colours as theme file</em>. Edit the colours in that small text file, click <em>Rescan</em>, and pick it from the list. Share the file with anyone.</p></details>
-      <details><summary>Can I use my own language server?</summary><p>Yes. If a server such as rust-analyzer or pyright is on your PATH, choose it in <em>Settings › Language Servers</em>.</p></details>
-      <details><summary>Where do I report a bug or request a feature?</summary><p>In <a href="https://discord.gg/rPkZaF9rjg">#bug-reports and #feature-requests on Discord</a>, or as an issue in the edition's GitHub repository.</p></details>
-    </div>
-  </section>
-
-  <section class="section closing">
-    <svg viewBox="0 0 1024 1024" class="closing-mark" aria-hidden="true">
-      <path d="M320 836 L320 320 L512 320 A192 192 0 0 1 512 704 L424 704 L424 512 L512 512" fill="none" stroke="var(--gold)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
-    </svg>
-    <h2>Find your way through.</h2>
-    <a class="btn btn-gold" href="#editions">Choose your edition</a>
   </section>
 </main>
 
 <footer class="foot">
-  <p>Daedalus <span data-version>3.1.0</span>. MIT / Apache-2.0.</p>
+  <img src="assets/brand/mark.svg" width="36" height="36" alt="">
+  <p>Daedalus <span data-version></span>, free under MIT or Apache-2.0.</p>
   <nav aria-label="Footer">
-    <a href="hub/">Daedalus HUB</a>
     <a href="https://github.com/MrWizardTB">GitHub</a>
     <a href="https://discord.gg/rPkZaF9rjg">Discord</a>
   </nav>
 </footer>
 
-<script src="main.js" defer></script>
-<script type="module" src="labyrinth.js"></script>
+<script src="data.js"></script>
+<script src="site.js" defer></script>
 </body>
 </html>
