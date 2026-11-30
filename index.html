@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daedalus: a native IDE for every language</title>
+<meta name="description" content="Daedalus is a family of eleven free, native IDEs written in Rust: Web, Java, C#, C/C++, Rust, Python, Scripting, Go, Mobile, DevOps and PHP. Language server built in, no JVM, no Electron.">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="canonical" href="https://mrwizardtb.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Daedalus: a native IDE for every language">
+<meta property="og:description" content="Eleven free, native IDEs written in Rust. Language server built in. Windows, macOS and Linux.">
+<meta property="og:url" content="https://mrwizardtb.github.io/">
+<meta property="og:image" content="https://mrwizardtb.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:wght@500;600&family=Noto+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Daedalus","applicationCategory":"DeveloperApplication","operatingSystem":"Windows 10, Windows 11, macOS, Linux","softwareVersion":"2.0.1","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://mrwizardtb.github.io/"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- The thread: one gold line that runs through the page, drawn as you read. -->
+<svg class="thread" aria-hidden="true" preserveAspectRatio="none"><path id="thread-path"/></svg>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Daedalus home">
+    <svg viewBox="0 0 1024 1024" class="brand-mark" aria-hidden="true">
+      <path d="M320 836 L320 320 L512 320 A192 192 0 0 1 512 704 L424 704 L424 512 L512 512" fill="none" stroke="var(--gold)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M258.5 765.5 L258.5 258.5 L512 258.5 A253.5 253.5 0 0 1 512 765.5 L381.6 765.5 L381.6 381.6 L512 381.6 A130.4 130.4 0 0 1 512 642.4 L466.7 642.4" fill="none" stroke="var(--cream)" stroke-width="70"/>
+      <circle cx="512" cy="512" r="44" fill="var(--gold)"/>
+    </svg>
+    <span>Daedalus</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="#editions">Editions</a>
+    <a href="#features">Features</a>
+    <a href="#start">Get started</a>
+    <a href="#faq">FAQ</a>
+    <a class="nav-out" href="https://discord.gg/rPkZaF9rjg">Discord</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" data-knot>
+    <h1>A native IDE for<br>every language you write.</h1>
+    <p class="lede">Daedalus comes in eleven editions, one per language world. Each is written in Rust, opens in a moment, and ships its own language server, so completion and navigation work offline from the first launch.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#editions">Choose your edition</a>
+      <a class="btn btn-line" href="https://discord.gg/rPkZaF9rjg">Join the Discord</a>
+    </div>
+    <p class="facts">Free and open source &middot; Windows, macOS, Linux &middot; Version <span data-version>2.0.1</span></p>
+    <figure class="shot">
+      <img src="assets/screenshot.webp" srcset="assets/screenshot-960.webp 960w, assets/screenshot.webp 1920w" sizes="(max-width: 1100px) 100vw, 1100px" width="1920" height="1052" alt="The Daedalus window: project tree on the left, a Rust file with syntax highlighting in the editor, and the Run panel below.">
+    </figure>
+  </section>
+
+  <section id="editions" class="section" data-knot>
+    <div class="section-head">
+      <h2>Pick the edition for your work</h2>
+      <p>Each edition compiles in only its own languages, so the download stays small and the menus stay relevant. Install several side by side if you work across stacks.</p>
+    </div>
+    <div class="finder">
+      <label for="find">Find your language</label>
+      <input id="find" type="search" placeholder="Kotlin, Lua, Terraform…" autocomplete="off" spellcheck="false">
+      <p class="os-note" id="os-note" aria-live="polite"></p>
+    </div>
+    <ul class="editions" id="edition-list"></ul>
+    <p class="empty" id="empty" hidden>No edition lists that language yet. Ask for it in <a href="https://discord.gg/rPkZaF9rjg">#feature-requests</a>.</p>
+  </section>
+
+  <section id="features" class="section" data-knot>
+    <div class="section-head">
+      <h2>Built like an IDE, not a browser tab</h2>
+      <p>The layout and shortcuts will feel familiar if you have used IntelliJ. What's underneath is different.</p>
+    </div>
+    <dl class="features">
+      <div>
+        <dt>Language server included</dt>
+        <dd><code>daedalus-ls</code> ships next to the IDE and serves every language in the edition: outline, folding, completion, go to definition, hover, find references, project-wide rename and diagnostics. If you already have your own server on PATH, pick it in <em>Settings › Language Servers</em>.</dd>
+      </div>
+      <div>
+        <dt>No JVM, no Electron</dt>
+        <dd>Daedalus is a Rust program with a GPU-drawn interface. It starts fast and stays light, even on a laptop running on battery.</dd>
+      </div>
+      <div>
+        <dt>Run anything with <kbd>Shift</kbd><kbd>F10</kbd></dt>
+        <dd>Run configurations are detected from your build files (Cargo, Gradle, Maven, npm, Go, uv and more) and saved in <code>.daedalus/run.toml</code>. <em>Run Current File</em> runs a single script on its own, using the toolchains already on your machine.</dd>
+      </div>
+      <div>
+        <dt>Git built in</dt>
+        <dd>Changes, Log, Stash and Remotes in one tool window. Pull, push and fetch go through your own <code>git</code> and credentials. <kbd>Ctrl</kbd><kbd>D</kbd> compares a file with HEAD.</dd>
+      </div>
+      <div>
+        <dt>Keyboard first</dt>
+        <dd>Press <kbd>Shift</kbd> twice to search everywhere, <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>A</kbd> to find any action, <kbd>Ctrl</kbd><kbd>B</kbd> to jump to a declaration. Tool windows open with <kbd>Alt</kbd> + a number.</dd>
+      </div>
+      <div>
+        <dt>Works offline</dt>
+        <dd>Grammars and the language server are inside the installer. Nothing is downloaded on first launch, and nothing phones home.</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="start" class="section" data-knot>
+    <div class="section-head">
+      <h2>Up and running in three steps</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Download your edition</h3>
+        <p>Windows gets an installer or a portable zip, macOS a universal <code>.dmg</code> for Intel and Apple silicon, Linux a <code>.deb</code> or a <code>.tar.gz</code>.</p>
+      </li>
+      <li>
+        <h3>Install it</h3>
+        <p>Builds are not code-signed yet. On Windows choose <em>More info › Run anyway</em>. On macOS right-click the app and choose <em>Open</em> the first time. Every release lists SHA-256 checksums.</p>
+        <pre><code>sudo apt install ./daedalus-*_amd64.deb</code></pre>
+      </li>
+      <li>
+        <h3>Open a folder</h3>
+        <p>Open any project folder. Daedalus indexes it, finds its run configuration and starts the language server. Press <kbd>Shift</kbd><kbd>F10</kbd> to run.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="community" class="section community" data-knot>
+    <img class="community-art" src="assets/og.png" width="1200" height="630" alt="" loading="lazy">
+    <div>
+      <h2>Talk to the people building it</h2>
+      <p>Ask for help, report bugs, share themes and plugins, and see every release first. Each edition has its own channel.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="https://discord.gg/rPkZaF9rjg">Join the Discord</a>
+        <a class="btn btn-line" href="https://github.com/MrWizardTB">Source on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="section" data-knot>
+    <div class="section-head"><h2>Questions</h2></div>
+    <div class="faq">
+      <details><summary>Is Daedalus free?</summary><p>Yes. Every edition is free to download and use, and the source is dual-licensed under MIT and Apache-2.0.</p></details>
+      <details><summary>Why are there eleven separate IDEs instead of one?</summary><p>Each edition compiles in only its own languages, grammars and tools. That keeps the download small, the menus focused, and lets each edition ship a language server tuned for its stack.</p></details>
+      <details><summary>Which systems are supported?</summary><p>Windows 10 and 11 (x64), macOS on Intel and Apple silicon, and 64-bit Linux, with a <code>.deb</code> for Debian and Ubuntu and a <code>.tar.gz</code> for other distributions.</p></details>
+      <details><summary>Windows or macOS warns me the app is unrecognised. Is it safe?</summary><p>The builds are not code-signed yet, so the system can't vouch for the publisher. Each release has a <code>SHA256SUMS.txt</code> you can check the download against, and every build is made by GitHub Actions from the public source.</p></details>
+      <details><summary>Do I need to install compilers or runtimes?</summary><p>To edit and navigate code, no. To run code, Daedalus uses the toolchains already on your machine (for example <code>cargo</code>, <code>python</code> or <code>ruby</code>). It never downloads them for you.</p></details>
+      <details><summary>Can I use my own language server?</summary><p>Yes. If a server such as rust-analyzer or pyright is on your PATH, choose it in <em>Settings › Language Servers</em>.</p></details>
+      <details><summary>Can I install several editions?</summary><p>Yes. Each edition keeps its own settings, caches and servers, so they don't interfere with each other.</p></details>
+      <details><summary>Where do I report a bug or request a feature?</summary><p>In <a href="https://discord.gg/rPkZaF9rjg">#bug-reports and #feature-requests on Discord</a>, or as an issue in the edition's GitHub repository.</p></details>
+    </div>
+  </section>
+
+  <section class="section closing" data-knot>
+    <h2>Find your way through.</h2>
+    <a class="btn btn-gold" href="#editions">Choose your edition</a>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Daedalus <span data-version>2.0.1</span> &middot; MIT / Apache-2.0</p>
+  <nav aria-label="Footer">
+    <a href="https://github.com/MrWizardTB">GitHub</a>
+    <a href="https://discord.gg/rPkZaF9rjg">Discord</a>
+  </nav>
+</footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>
