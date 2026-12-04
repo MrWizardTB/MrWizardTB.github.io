@@ -1,7 +1,7 @@
 // The whole site is drawn from this file. Add an IDE or a role here and the
 // labyrinth, the role results, the IDE list and the icon grid follow.
 window.DAEDALUS = {
-  version: "3.1.0",
+  version: "4.0.0",
   owner: "MrWizardTB",
   discord: "https://discord.gg/rPkZaF9rjg",
 
