@@ -150,3 +150,16 @@ document.getElementById("ide-list").innerHTML = D.ides.map(ideRow).join("");
 document.getElementById("icon-grid").innerHTML = D.icons.map(([f, n]) =>
   `<li><a href="assets/icons/${f}.svg" download><img src="assets/icons/${f}.svg" width="56" height="56" alt=""><span>${n}</span></a></li>`).join("");
 document.querySelectorAll("[data-version]").forEach((el) => (el.textContent = D.version));
+
+// Plugins teaser: one line per pack with a few of its plugins as tiles.
+const PL = window.DAEDALUS_PLUGINS;
+const row = document.getElementById("pack-row");
+if (PL && row) {
+  row.innerHTML = PL.packs.map((k) => {
+    const all = PL.plugins.filter((p) => p.pack === k.id);
+    const some = all.slice(0, 6).map((p) =>
+      `<span class="ptile" style="--tc:${p.color}" title="${p.name}" aria-hidden="true">${p.mark}</span>`).join("");
+    return `<li><a href="plugins.html?pack=${k.id}" style="--pc:${k.color}">
+      <b>${k.name}</b><span class="n">${all.length} plugins</span><span class="tiles">${some}</span></a></li>`;
+  }).join("");
+}
