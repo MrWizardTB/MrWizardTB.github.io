@@ -7,6 +7,14 @@
 <updated>2026-12-06T00:00:00Z</updated>
 <author><name>Daedalus</name></author>
 <entry>
+<title>Daedalus 4.3.1: Safer Git operations, Live Edit and run configuration fixes</title>
+<id>https://mrwizardtb.github.io/updates/#v4.3.1</id>
+<link href="https://mrwizardtb.github.io/updates/#v4.3.1"/>
+<updated>2026-12-06T00:00:00Z</updated>
+<summary>Git operations no longer run over files that could not be saved, Live Edit stops with its plugin or project, and a run configuration's input file reports a macro that has no value.</summary>
+<content type="html">&lt;p&gt;Git operations no longer run over files that could not be saved, Live Edit stops with its plugin or project, and a run configuration's input file reports a macro that has no value.&lt;/p&gt;&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Fixed, Every IDE:&lt;/strong&gt; Checkout, Pull, Stash and Commit save every modified file first and stop if one cannot be saved, with the reason, instead of switching branches under unsaved text that a later save would write over the new branch.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Fixed, Every IDE:&lt;/strong&gt; Live Edit stops its local server when the Live Edit plugin is switched off or another project is opened, instead of going on serving the previous project.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Fixed, Every IDE:&lt;/strong&gt; A run configuration whose input file uses a macro that has no value, such as the current file when no file is open, fails with “Input file: …” instead of reading a file named after the macro.&lt;/li&gt;&lt;/ul&gt;</content>
+</entry>
+<entry>
 <title>Daedalus 4.3.0: Live Edit, Build Project, and before-launch steps</title>
 <id>https://mrwizardtb.github.io/updates/#v4.3.0</id>
 <link href="https://mrwizardtb.github.io/updates/#v4.3.0"/>
