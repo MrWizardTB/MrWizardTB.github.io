@@ -1,7 +1,7 @@
-:HL["/_next/static/chunks/09m59dxofe4tr.css","style"]
+:HL["/_next/static/chunks/3rmb5n54272nb.css","style"]
 :HL["/_next/static/media/fd8cf3e7b62747c9-s.p.0schr0lclylgv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/fe68a48bcbeff111-s.p.1jake7ccbq8_p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/assets/brand/mark.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"architecture","h":96,"c":"$Q2"}]]
-0:{"b":"J_T0F7RZ3C5WcMTA-ReYS","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"BhuOTWP_cFZ5Bt9B7xm_Q","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
