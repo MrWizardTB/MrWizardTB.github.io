@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/27ibtj6r_qg75.css","style"]
-:HL["/assets/brand/mark.svg","image"]
+:HL["/_next/static/chunks/4507w_he9u3vc.css","style"]
+:HL["/assets/brand/symbol-on-dark.svg","image"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"SVPqP1TaSjJ40SfkZV2Io","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"4lxPN7n2_Lc_flx8QKXhH","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
