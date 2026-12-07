@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/2vnofecb835ob.css","style"]
+:HL["/_next/static/chunks/2lvli-mq1-b9p.css","style"]
 :HL["/_next/static/media/fd8cf3e7b62747c9-s.p.0schr0lclylgv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/fe68a48bcbeff111-s.p.1jake7ccbq8_p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/assets/brand/mark.svg","image"]
@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"pad","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"apps","h":262240,"c":"$Q2"}]]
-0:{"b":"VwOrMTso1AfZ33P63lttd","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"J4PjnCnRze8lYyHhzuetQ","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
