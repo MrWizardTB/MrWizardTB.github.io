@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>Daedalus blog</title>
+<id>https://mrwizardtb.github.io/blog/</id>
+<link href="https://mrwizardtb.github.io/blog/feed.xml" rel="self"/>
+<link href="https://mrwizardtb.github.io/blog/"/>
+<updated>2026-12-13T00:00:00Z</updated>
+<entry>
+<title>Two new products: Daedalus Engine and Daedalus CLI</title>
+<id>https://mrwizardtb.github.io/blog/engine-and-cli-announced/</id>
+<link href="https://mrwizardtb.github.io/blog/engine-and-cli-announced/"/>
+<updated>2026-12-13T00:00:00Z</updated>
+<author><name>The Daedalus team</name></author>
+<summary>A game engine and a command-line tool join the suite. Both are announced today and neither is released yet.</summary>
+<content type="html">&lt;p&gt;The Daedalus suite has IDEs for every family of languages, a text editor, a learning app and a hub. Today we are adding two names to that list: Daedalus Engine and Daedalus CLI.&lt;/p&gt;&lt;h2&gt;Daedalus Engine&lt;/h2&gt;&lt;p&gt;Daedalus Engine is a game engine for the suite. It is an announcement, not a release: there is no code to download yet and no release date. We will post the design on its page as it is settled.&lt;/p&gt;&lt;h2&gt;Daedalus CLI&lt;/h2&gt;&lt;p&gt;Daedalus CLI brings Daedalus to your terminal, working with your own AI models on your own computer. It is meant to use the same local AI layer that is being built for Daedalus 6.0, with the same rules:&lt;/p&gt;&lt;ul&gt;&lt;li&gt;AI is off until you turn it on.&lt;/li&gt;&lt;li&gt;Only a server on your own computer is accepted (127.0.0.1, [::1] or localhost).&lt;/li&gt;&lt;li&gt;Models that run in the cloud are refused.&lt;/li&gt;&lt;li&gt;You choose the model: Ollama, llama.cpp or another OpenAI-compatible server you run.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;The CLI is not released, and neither is the 6.0 AI layer it builds on. Follow both on the roadmap and in the release feed.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Why AI in Daedalus is local, off by default and tested</title>
+<id>https://mrwizardtb.github.io/blog/local-ai-off-by-default/</id>
+<link href="https://mrwizardtb.github.io/blog/local-ai-off-by-default/"/>
+<updated>2026-12-13T00:00:00Z</updated>
+<author><name>The Daedalus team</name></author>
+<summary>Daedalus 6.0 adds an optional AI assistant that only talks to a model on your own computer. Here is what it promises, and what the tests check.</summary>
+<content type="html">&lt;p&gt;Daedalus 6.0 is in alpha and not released. One of its parts is an AI assistant. We built it around a short list of promises, and the source has tests for the core of them: AI turned off sends nothing, other hosts and cloud models are refused, and the context stays within its budget and leaves secret-looking files out.&lt;/p&gt;&lt;h2&gt;The promises&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Off means off: while AI is turned off, no request is made and no process is started.&lt;/li&gt;&lt;li&gt;Local only: the endpoint must be this computer. Look-alike addresses, user info and other hosts are rejected.&lt;/li&gt;&lt;li&gt;No cloud models: models marked as remote, or named *-cloud, are never used.&lt;/li&gt;&lt;li&gt;It only answers when you ask: the assistant sends a question when you press Ask in its window, never on its own.&lt;/li&gt;&lt;li&gt;Bounded context: a question sends only parts of the active file (the selection, the enclosing symbol, the imports and the outline), cut to a size you set. Files that look like secrets contribute only an explicit selection.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Your own model&lt;/h2&gt;&lt;p&gt;The source includes a recipe for making your own coding model: fine-tune a small open model with LoRA, convert it to GGUF and serve it with Ollama. These are templates, not a trained model. No model ships with Daedalus.&lt;/p&gt;&lt;p&gt;The AI assistant is not part of Daedalus Academy.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>Daedalus 6: one language server for every language</title>
+<id>https://mrwizardtb.github.io/blog/one-language-server/</id>
+<link href="https://mrwizardtb.github.io/blog/one-language-server/"/>
+<updated>2026-12-13T00:00:00Z</updated>
+<author><name>The Daedalus team</name></author>
+<summary>In 6.0 the bundled Daedalus LS covers every language in every edition, so you install nothing extra. It is in alpha.</summary>
+<content type="html">&lt;p&gt;Until now, some Daedalus IDEs asked you to install a language server yourself. In Daedalus 6.0, which is in alpha and not released, the bundled Daedalus LS becomes the one server for every language in every edition.&lt;/p&gt;&lt;h2&gt;What changes&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;New grammars are built in for C#, Ruby, Swift, Dart, SQL, YAML, Lua, Zig, Haskell, Elixir, OCaml and Clojure.&lt;/li&gt;&lt;li&gt;External servers and their install hints leave the default path. A hidden advanced setting can still use one from your PATH.&lt;/li&gt;&lt;li&gt;Five new IDEs are built on it: Zig, Lua, Functional, Embedded &amp;amp; IoT and DB.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;Under it: a shared model of your code&lt;/h2&gt;&lt;p&gt;6.0 also adds a program structure model shared by every IDE. In the alpha it parses a one-character edit in a 10,000-line file in about 2.3 ms (median), and it powers inspections with quick fixes, rename and extract with a diff preview, and breadcrumbs.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>The Labyrinth: one mark for the whole suite</title>
+<id>https://mrwizardtb.github.io/blog/the-labyrinth-mark/</id>
+<link href="https://mrwizardtb.github.io/blog/the-labyrinth-mark/"/>
+<updated>2026-12-13T00:00:00Z</updated>
+<author><name>The Daedalus team</name></author>
+<summary>A rounded tile holding a maze with one clear path to the centre. Why it fits, and how every product gets its own colour.</summary>
+<content type="html">&lt;p&gt;Daedalus built the labyrinth. The new mark is a rounded tile holding a maze with one clear path to its gold centre: the IDEs are the one way through it to your code.&lt;/p&gt;&lt;h2&gt;Four colours&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Night for the tile and dark backgrounds.&lt;/li&gt;&lt;li&gt;Ink for text on light.&lt;/li&gt;&lt;li&gt;Stone for the path and text on dark.&lt;/li&gt;&lt;li&gt;Gold for the centre: one accent, used sparingly.&lt;/li&gt;&lt;/ul&gt;&lt;h2&gt;A colour for every product&lt;/h2&gt;&lt;p&gt;Each product has its own tile colour. The colours added in 6.0 were checked for distance from every other product colour and from Gold, so no two products are easy to confuse.&lt;/p&gt;&lt;p&gt;The brand kit, with every logo and lockup, is free to download from the footer of this site.&lt;/p&gt;</content>
+</entry>
+<entry>
+<title>5.0 Beta 2: Academy, Local History and a calmer window</title>
+<id>https://mrwizardtb.github.io/blog/beta-2-academy-local-history/</id>
+<link href="https://mrwizardtb.github.io/blog/beta-2-academy-local-history/"/>
+<updated>2026-12-13T00:00:00Z</updated>
+<author><name>The Daedalus team</name></author>
+<summary>The second 5.0 beta adds Daedalus Academy, keeps a copy of every file you save, and tidies the window. It is a prerelease for testing.</summary>
+<content type="html">&lt;p&gt;Daedalus 5.0 Beta 2 is a prerelease on the Beta channel. It is for testing, so keep the stable release for daily work.&lt;/p&gt;&lt;h2&gt;What is in it&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;Daedalus Academy, a new edition: a library of tutorials for Python, Rust, HTML, CSS and JavaScript that you open and run.&lt;/li&gt;&lt;li&gt;Local History keeps a copy of every file each time it is saved, so you can compare with or go back to an earlier version.&lt;/li&gt;&lt;li&gt;A calmer window, with build-tool buttons shown only in projects that use them.&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;Every change is listed on the Changes page.&lt;/p&gt;</content>
+</entry>
+</feed>
